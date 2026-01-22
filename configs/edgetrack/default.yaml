@@ -1,0 +1,68 @@
+# EdgeTrack Default Configuration
+# Feature extraction from detector backbone for efficient MOT
+
+feature_extractor:
+  # Feature pyramid layer to use
+  # P3: stride 8, 128 channels - best for small objects
+  # P4: stride 16, 256 channels - balanced (recommended)
+  # P5: stride 32, 512 channels - best for large objects
+  layer: P4
+  stride: 16
+  channels: 256
+
+  # RoI pooling configuration
+  pool_type: roi_align  # roi_align (recommended) or roi_pool
+  pool_size: [4, 4]     # Spatial output size
+  sampling_ratio: -1    # -1 for adaptive
+
+  # Descriptor normalization
+  normalize: l2         # l2, batch, or none
+
+  # Multi-scale fusion (optional)
+  multi_scale:
+    enabled: false
+    layers: [P3, P4]
+    fusion: concat      # concat, add, or attention
+
+# Quantization settings for edge deployment
+quantization:
+  enabled: true
+  precision: int8       # fp32, fp16, int8
+  calibration:
+    method: entropy     # entropy, minmax
+    samples: 1000
+    cache: calibration.cache
+
+# Tracker integration settings
+tracker:
+  type: deepsort        # deepsort, bytetrack, botsort
+  max_age: 30           # Max frames without detection
+  min_hits: 3           # Min hits for confirmation
+
+  # Association thresholds
+  max_iou_distance: 0.7
+  max_cosine_distance: 0.4
+
+  # Feature bank
+  nn_budget: 100        # Max features per track
+  feature_aggregation: ema
+  ema_alpha: 0.9
+
+# Hardware-specific optimizations
+hardware:
+  # Jetson Orin settings
+  jetson:
+    power_mode: MAXN    # MAXN, 15W, 10W
+    dla_enabled: false
+    gpu_freq_lock: true
+
+  # Hailo-8 settings
+  hailo:
+    export_p4_layer: true
+    batch_size: 1
+
+  # Coral settings
+  coral:
+    # EdgeTPU doesn't support feature export
+    # Use motion-only tracking
+    motion_only: true

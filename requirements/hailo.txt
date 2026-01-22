@@ -1,0 +1,10 @@
+# EdgeTrack Hailo-8 Requirements
+# For Hailo-8 accelerator with HailoRT 4.16+
+
+-r base.txt
+
+# Hailo Runtime (install from Hailo developer zone)
+# hailo_platform>=4.16.0
+
+# Note: Hailo SDK must be installed separately
+# See: https://hailo.ai/developer-zone/

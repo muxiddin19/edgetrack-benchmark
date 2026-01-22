@@ -1,0 +1,13 @@
+# EdgeTrack Jetson Requirements
+# For NVIDIA Jetson Orin NX/Nano with JetPack 5.1.2+
+
+-r base.txt
+
+# TensorRT (installed via JetPack)
+# tensorrt>=8.6.0
+
+# PyCUDA for TensorRT
+pycuda>=2022.1
+
+# Jetson-specific utilities
+jetson-stats>=4.2.0
